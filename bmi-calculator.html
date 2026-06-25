@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BMI 計算機</title>
+    <style>
+        /* 1. 背景：淡色馬卡龍餐桌布 */
+        body {
+            background-color: #fdfcfb;
+            background-image: linear-gradient(45deg, #ffe3e3 25%, transparent 25%),
+                linear-gradient(-45deg, #e3f2fd 25%, transparent 25%);
+            background-size: 60px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "微軟正黑體", sans-serif;
+        }
+
+        /* 2. 餐盤樣式：大圓盤 */
+        .plate {
+            width: 400px;
+            height: 400px;
+            background: white;
+            border-radius: 50%;
+            /* 變成正圓形餐盤 */
+            border: 15px solid #fff;
+            /* 餐盤邊緣 */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1),
+                inset 0 0 20px rgba(0, 0, 0, 0.05);
+            /* 餐盤立體感 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* 裝飾用的餐叉與餐刀 */
+        .plate::before {
+            content: "🍴";
+            position: absolute;
+            left: -60px;
+            font-size: 50px;
+            opacity: 0.8;
+        }
+
+        .plate::after {
+            content: "🥄";
+            position: absolute;
+            right: -60px;
+            font-size: 50px;
+            opacity: 0.8;
+        }
+
+        h2 {
+            color: #555;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        /* 3. 輸入框：圓潤可愛風 */
+        input {
+            width: 140px;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 20px;
+            border: 2px solid #ffb6c1;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+
+        /* 4. 按鈕：像一顆美味的糖果 */
+        #calc-btn {
+            width: 160px;
+            padding: 12px;
+            background-color: #ffb6c1;
+            color: white;
+            border-radius: 25px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px #ff8b94;
+            transition: 0.2s;
+
+            display: flex;
+            /* 使用 flex 佈局 */
+            justify-content: center;
+            /* 水平置中 */
+            align-items: center;
+            /* 垂直置中 */
+            text-align: center;
+        }
+
+        #calc-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* 5. 結果顯示：顯示在餐盤中間 */
+        #display-result {
+            margin-top: 20px;
+            width: 250px;
+            height: 100px;
+            background: #fff9e6;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+            border: 2px dashed #ffd3b6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="plate">
+        <h2>BMI計算機</h2>
+
+        <input type="number" id="h-input" placeholder="身高 (cm)">
+        <input type="number" id="w-input" placeholder="體重 (kg)">
+
+        <div id="calc-btn">檢查健康力</div>
+
+        <div id="display-result">
+            <span id="result-text">準備好餐具<br>開始掃描身體狀態！</span>
+        </div>
+    </div>
+
+    <script>
+        // --- 第一步：querySelector (找元素) ---
+        const hInput = document.querySelector('#h-input');
+        const wInput = document.querySelector('#w-input');
+        const btn = document.querySelector('#calc-btn');
+        const resultText = document.querySelector('#result-text');
+
+        // --- 第二步：addEventListener (監聽事件) ---
+        btn.addEventListener('click', function () {
+
+            // --- 第三步：.value (取輸入值) ---
+            const h = hInput.value;
+            const w = wInput.value;
+
+            // 計算邏輯
+            if (!h || !w) {
+                alert("請在餐盤填入正確數據喔！");
+                return;
+            }
+
+            const m = h / 100;
+            const bmi = (w / (m * m)).toFixed(1);
+
+            let status = "";
+            let action = "";
+
+            if (bmi < 18.5) {
+                status = "【過輕】停留原地";
+                action = "營養不足！請多補充營養🥩";
+            } else if (bmi < 24) {
+                status = "【正常】前進一格";
+                action = "完美比例！獲得健康星星 1 顆 ⭐";
+            } else if (bmi < 27) {
+                status = "【過重】退後一格";
+                action = "能量過剩！提醒你要節食多運動 🏃";
+            } else {
+                status = "【肥胖】被迫退後";
+                action = "警報！請控制甜食攝取 🚫";
+            }
+
+            // --- 第四步：textContent/innerHTML (更新畫面) ---
+            resultText.innerHTML = `BMI: <b>${bmi}</b><br>${status}<br>${action}`;
+        });
+    </script>
+</body>
+
+</html>
